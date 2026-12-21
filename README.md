@@ -69,14 +69,13 @@ src/
     pages.css           Page-specific layouts and responsive rules
 public/
   images/               Logo, hero, product, story and decorative assets
-  _redirects            SPA fallback for static hosting (Netlify-style)
   robots.txt
 ```
 
 ## Notes for going live
 
-- `public/_redirects` provides the SPA fallback (`/* /index.html 200`) for static hosts that support it. On other hosts, configure an equivalent rewrite so `/shop`, `/product/...`, etc. resolve to `index.html`.
+- Deploys to Cloudflare Workers (static assets) through the Cloudflare Vite plugin: `npm run build` emits the site plus `dist/wrangler.json`, and `npx wrangler deploy` (or `npm run deploy`) publishes it. SPA deep links (`/shop`, `/product/...`, etc.) fall back to `index.html` via `"not_found_handling": "single-page-application"` in `wrangler.jsonc`. Do **not** add a `/* /index.html 200` rule to `public/_redirects` — Cloudflare rejects it as an infinite redirect loop.
 - The contact email uses `heinskitchen@gmail.com` (the design preview had a typo). Update `src/lib/format.ts` if the real address differs.
 - Cart contents persist in `localStorage` under `heins-kitchen-cart-v1`.
 - Fonts (Playfair Display, Source Sans 3, Dancing Script) load from Google Fonts via `index.html`.
-- The project is versioned on GitHub at `benjaminvantonder/heins-kitchen`. No live hosting/deployment has been set up yet.
+- The project is versioned on GitHub at `benjaminvantonder/heins-kitchen`.
