@@ -2546,10 +2546,9 @@
     gap: clamp(16px, 4vw, 40px);
   }
 
+  /* Fudge blocks only show when all three columns sit side by side */
   .tradition__fudge {
-    position: static;
-    width: min(100%, 440px);
-    margin-left: 0;
+    display: none;
   }
 
   .tradition__script {
@@ -2716,12 +2715,6 @@
   .tradition__visual {
     flex-direction: column;
     gap: 2px;
-  }
-
-  .tradition__fudge {
-    width: calc(100% + var(--gutter));
-    margin-left: calc(var(--gutter) * -1);
-    max-width: none;
   }
 
   .tradition__ship {
